@@ -541,11 +541,10 @@ def base() -> ConfigDict:
       SystemdUnit("sshd.service"),
     ),
 
-    Section("flatpak and flathub"): (
-      # flatpak currently required by plasma-meta
-      Package("flatpak", before = lambda item: isinstance(item, FlatpakRepo) or isinstance(item, FlatpakPackage)),
-      FlatpakRepo("flathub", spec_url = "https://dl.flathub.org/repo/flathub.flatpakrepo"),
-    ),
+    # Section("flatpak and flathub"): (
+    #   Package("flatpak", before = lambda item: isinstance(item, FlatpakRepo) or isinstance(item, FlatpakPackage)),
+    #   FlatpakRepo("flathub", spec_url = "https://dl.flathub.org/repo/flathub.flatpakrepo"),
+    # ),
 
     Section("fish"): (
       Package("fish"),
