@@ -21,6 +21,7 @@ def gaming(nvidia: bool) -> ConfigDict:
       Package("protontricks"),
       Package("r2modman-bin"), # AUR
       Package("steam"),
+      Package("lutris"),
       Package("teamspeak3"),
       # Package("teamspeak"), # AUR
       UserGroupAssignment("manuel", "games"),
