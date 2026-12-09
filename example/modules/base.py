@@ -236,7 +236,7 @@ def base() -> ConfigDict:
 
       File("/usr/lib/systemd/system/user@.service.d/20-stop-timeout.conf", content = cleandoc('''
         [Service]
-        TimeoutStopSec=30s
+        TimeoutStopSec=10s
       ''')),
 
       File("/etc/systemd/system.conf", content = cleandoc('''
