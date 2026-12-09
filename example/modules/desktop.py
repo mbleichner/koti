@@ -21,7 +21,7 @@ def desktop(nvidia: bool, autologin: bool, ms_fonts: bool) -> ConfigDict:
       Package("firefox"),
       Package("gimp"),
       Package("chromium"),
-      Package("google-chrome"), # AUR, needed for guacamole
+      Package("google-chrome"),  # AUR, needed for guacamole
       Package("obsidian"),
       Package("okular"),
       Package("spectacle"),
@@ -38,6 +38,7 @@ def desktop(nvidia: bool, autologin: bool, ms_fonts: bool) -> ConfigDict:
       Package("ark"),
       Package("wine"),
       Package("telegram-desktop"),
+      Package("gitkraken"),
       SystemdUnit("coolercontrold.service"),
     ),
 
@@ -127,9 +128,9 @@ def desktop(nvidia: bool, autologin: bool, ms_fonts: bool) -> ConfigDict:
       PostHook("restart wireplumber", execute = lambda: shell("systemctl --user -M manuel@ restart wireplumber"))
     ),
 
-    Section("graphical development utils"): (
-      Package("gitkraken"),
-      Package("pycharm"), # AUR
+    Section("pycharm"): (
+      Package("pycharm"),  # AUR
+      *(blacklist_jetbrains_daemon(f) for f in Path("/home/manuel/.config/JetBrains").glob("PyCharm*/disabled_plugins.txt"))
     ),
 
     Section("misc python dev tools/libraries"): (
@@ -138,7 +139,7 @@ def desktop(nvidia: bool, autologin: bool, ms_fonts: bool) -> ConfigDict:
       Package("python-uv"),
       Package("pyenv"),
       Package("kdiff3"),
-      Package("quickemu"), # koti testing
+      Package("quickemu"),  # koti testing
     ),
   }
 
@@ -153,3 +154,12 @@ def tuigreet_session(autologin: bool) -> TuiGreetSession:
     return {"user": "manuel", "command": "startplasma-wayland"}
   else:
     return {"user": "greeter", "command": "tuigreet -trc startplasma-wayland"}
+
+
+# By default, PyCharm enables the "JetBrains OS Integration" plugin that runs jetbrainsd. This
+# daemon seems to ignore SIGTERM, which delays shutdown until systemd kills it.
+def blacklist_jetbrains_daemon(f: Path) -> File:
+  content = f.read_text()
+  if "com.intellij.platform.daemon" not in content.split():
+    content = content.strip() + "\n" + "com.intellij.platform.daemon" + "\n"
+  return File(filename = str(f.absolute()), content = content, owner = "manuel")
