@@ -39,6 +39,7 @@ def desktop(nvidia: bool, autologin: bool, ms_fonts: bool) -> ConfigDict:
       Package("wine"),
       Package("telegram-desktop"),
       Package("gitkraken"),
+      Package("cryptomator"),
       SystemdUnit("coolercontrold.service"),
     ),
 
