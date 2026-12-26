@@ -53,6 +53,12 @@ def mserver() -> ConfigDict:
         iptables -A FIREWALL -p tcp --dport 22000 -j RETURN -m comment --comment "syncthing"
         iptables -A FIREWALL -p udp --dport 22000 -j RETURN -m comment --comment "syncthing"
         iptables -A FIREWALL -p udp --dport 21027 -j RETURN -m comment --comment "syncthing"
+        iptables -A FIREWALL -p tcp --dport 33540 -j RETURN -m comment --comment "wreckfest"
+        iptables -A FIREWALL -p udp --dport 33540 -j RETURN -m comment --comment "wreckfest"
+        iptables -A FIREWALL -p tcp --dport 27015 -j RETURN -m comment --comment "wreckfest"
+        iptables -A FIREWALL -p udp --dport 27015 -j RETURN -m comment --comment "wreckfest"
+        iptables -A FIREWALL -p tcp --dport 27016 -j RETURN -m comment --comment "wreckfest"
+        iptables -A FIREWALL -p udp --dport 27016 -j RETURN -m comment --comment "wreckfest"
         iptables -A FIREWALL -p tcp --dport 22345 -j RETURN -m comment --comment "ssh server"
         
         iptables -A FIREWALL -m conntrack --ctstate ESTABLISHED,RELATED -j RETURN

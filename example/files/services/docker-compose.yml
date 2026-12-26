@@ -132,3 +132,19 @@ services:
     - "traefik.http.routers.nginx.entrypoints=websecure"
     - "traefik.http.routers.nginx.rule=Host(`nginx.mbleichner.duckdns.org`)"
     - "traefik.http.routers.nginx.tls.certresolver=letsencryptresolver"
+
+  wreckfest:
+    build: { context: ./wreckfest }
+    container_name: wreckfest
+    restart: always
+    network_mode: host # Notwendig für LAN Mode
+    scale: 0
+#    ports:
+#    - "0.0.0.0:33540:33540/tcp"
+#    - "0.0.0.0:33540:33540/udp"
+#    - "0.0.0.0:27015:27015/tcp"
+#    - "0.0.0.0:27015:27015/udp"
+#    - "0.0.0.0:27016:27015/tcp"
+#    - "0.0.0.0:27016:27016/udp"
+    volumes:
+    - "/var/opt/services/wreckfest/userhome:/home/ubuntu" # initial setup: sudo chown -R 1000:1000 /var/opt/services/wreckfest/userhome
