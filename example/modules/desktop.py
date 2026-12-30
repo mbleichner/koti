@@ -52,16 +52,22 @@ def desktop(nvidia: bool, autologin: bool, ms_fonts: bool) -> ConfigDict:
 
     Section("network-manager and wifi"): (
       Package("networkmanager"),
+      Package("iwd"),
+      Package("iw"),
 
-      # Disable connectivity checks, so networks stay connected even without internet access
       File("/etc/NetworkManager/NetworkManager.conf", content = cleandoc(f'''
+        # Disable connectivity checks, so networks stay connected even without internet access
         [connectivity]
         uri=
         interval=0
+        
+        # Use iwd as default wifi backend (instead of wpa_supplicant) to avoid roaming hiccups
+        [device]
+        wifi.backend=iwd
       ''')),
 
       SystemdUnit("NetworkManager.service"),
-      SystemdUnit("wpa_supplicant.service"),
+      SystemdUnit("iwd.service"),
     ),
 
     Section("bluetooth"): (
